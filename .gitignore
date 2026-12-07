@@ -7,6 +7,11 @@ out/
 .llama-bin/
 !results/.gitkeep
 .venv*/
+.lab-deps/
+.hf-cache/
+lab21-submission.zip
+lab21-submission/
+lab21-source.zip
 .DS_Store
 data/custom/
 examples/free/orders.jsonl

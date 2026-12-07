@@ -1,0 +1,14 @@
+{
+  "status": "dataset_prepared_not_trained",
+  "dataset": {
+    "read": 1058,
+    "after_verdict_filter": 782,
+    "after_dedupe": 727,
+    "rows": 1040,
+    "tokens": 1118648,
+    "supervised_tokens": 34400,
+    "supervised_share": 0.0308
+  },
+  "max_observed_length": 1428,
+  "max_length": 1536
+}
