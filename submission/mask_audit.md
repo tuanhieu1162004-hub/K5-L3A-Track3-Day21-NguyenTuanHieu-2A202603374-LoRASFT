@@ -40,9 +40,7 @@ Người dùng: Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.
 
 ## Nhận xét của bạn
 
-Bản nháp do Codex hỗ trợ; người học cần tự đọc và giải thích trước khi nộp.
-
-Chỉ 37/1194 token mang loss, gồm quyết định assistant cuối và EOS. Prefix alignment: True. Tool result là quan sát môi trường nên bị mask.
-System, user và các lượt trước chỉ là context; huấn luyện trên tool result có thể khuyến khích model tự bịa observation.
-Mode `everything` tính loss cả prompt và tool result, làm sai mục tiêu dù training loss có thể giảm.
-Tách mỗi quyết định một dòng giúp giữ prefix inference phù hợp với training; render nguyên trajectory có thể lệch ở các lượt giữa do chat template xử lý khối think khác nhau.
+Chỉ 37/1194 token mang loss, gồm quyết định assistant cuối và token kết thúc `<|im_end|>`.
+System, user và các lượt trước là context; tool result là quan sát từ môi trường nên không được tính loss, tránh dạy model tự bịa observation.
+Mode `everything` tính loss cả prompt và tool result, làm sai mục tiêu SFT dù training loss có thể giảm.
+Tách mỗi quyết định thành một dòng giữ prompt inference là prefix của text training; render nguyên trajectory có thể lệch prefix ở các lượt giữa do cách chat template xử lý khối think.
